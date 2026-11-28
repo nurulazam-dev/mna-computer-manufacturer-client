@@ -3,7 +3,6 @@ import RequireAdmin from "../Components/Login/RequireAdmin";
 import RequireAuth from "../Components/Login/RequireAuth";
 import AddAProduct from "../Components/Dashboard/AddAProduct";
 import AddAReview from "../Components/Dashboard/AddAReview";
-import AnalysisDashboard from "../Components/Dashboard/AnalysisDashboard";
 import MakeAdminPanel from "../Components/Dashboard/MakeAdmin/MakeAdminPanel";
 import ManageAllOrders from "../Components/Dashboard/ManageAllOrders/ManageAllOrders";
 import ManageProducts from "../Components/Dashboard/ManageProducts/ManageProducts";
@@ -19,6 +18,7 @@ import NotFound from "../Pages/NotFound";
 import Register from "../Pages/Register";
 import AuthLayout from "../layouts/AuthLayout";
 import DashboardLayout from "../layouts/DashboardLayout";
+import AdminDashboard from "../Components/Dashboard/AdminDashboard/AdminDashboard";
 
 const AppRoutes = () => {
   return (
@@ -88,7 +88,7 @@ const AppRoutes = () => {
           path="analysisDashboard"
           element={
             <RequireAdmin>
-              <AnalysisDashboard />
+              <AdminDashboard />
             </RequireAdmin>
           }
         />

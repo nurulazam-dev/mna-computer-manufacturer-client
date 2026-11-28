@@ -6,11 +6,13 @@ const Calender = () => {
   const [selectedDay, setSelectedDay] = useState(new Date());
 
   return (
-    <div>
+    <div className="dashboard-calendar flex justify-center">
       <DayPicker
         mode="single"
         selected={selectedDay}
         onSelect={setSelectedDay}
+        showOutsideDays
+        fixedWeeks
       />
     </div>
   );
