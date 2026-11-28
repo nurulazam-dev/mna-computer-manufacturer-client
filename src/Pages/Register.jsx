@@ -68,10 +68,8 @@ const Register = () => {
     navigate(from, { replace: true });
   };
 
-  console.log(user);
-
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 py-10 mt-12 sm:px-6 lg:py-12">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 py-10  sm:px-6 lg:py-12">
       <PageTitle title="Register" />
 
       <div className="relative z-10 mx-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl shadow-black/40">
@@ -80,8 +78,8 @@ const Register = () => {
           <div className="flex items-center justify-center px-6 py-10 sm:px-10 lg:px-12">
             <div className="w-full max-w-md">
               <div className="mb-6 text-center">
-                <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                  Register
+                <h2 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+                  Create Account
                 </h2>
               </div>
 

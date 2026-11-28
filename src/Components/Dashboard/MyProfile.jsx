@@ -1,6 +1,5 @@
 import { faUser } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { useQuery } from "react-query";
 import { toast } from "react-toastify";
@@ -21,7 +20,7 @@ const MyProfile = () => {
       headers: {
         authorization: `Bearer ${localStorage.getItem("accessToken")}`,
       },
-    }).then((res) => res.json())
+    }).then((res) => res.json()),
   );
 
   if (isLoading) {
@@ -84,11 +83,11 @@ const MyProfile = () => {
               <div className="avatar card items-center w-full justify-center">
                 <div className="w-36 rounded ring ring-primary ring-offset-base-100 ring-offset-2 m-2">
                   <FontAwesomeIcon
-                    className="pt-2 mx-26 text-[8em]"
+                    className="pt-2 text-[10em]"
                     icon={faUser}
                   ></FontAwesomeIcon>
                 </div>
-                <h3 className="text-xl font-semibold mt-2">{displayName}</h3>
+                <h3 className="text-xl font-semibold">{displayName}</h3>
               </div>
             )}
           </div>
@@ -98,25 +97,29 @@ const MyProfile = () => {
           {/* 1st line */}
           <div className="lg:flex md:flex justify-evenly gap-3">
             <div className="form-control w-full my-3">
-              <label className="flex w-full border items-center py-2 rounded">
-                <span className="px-2 border-r-2 text-[18px]">Email</span>
+              <label className="flex w-full border border-slate-700 bg-slate-950 items-center p-2 rounded">
+                <span className="px-2 border-r-2 border-slate-700 text-[18px]">
+                  Email
+                </span>
                 <input
                   type="email"
                   value={email}
                   name="email"
-                  className="bg-white px-4 text-[16px] input-bordered w-full"
+                  className="bg-slate-950 px-4 text-[16px] input-bordered w-full"
                   disabled
                 />
               </label>
             </div>
             {/* contact field */}
             <div className="form-control w-full my-3">
-              <label className="flex w-full border items-center py-2 rounded">
-                <span className="px-2 border-r-2 text-[18px]">Contact</span>
+              <label className="flex w-full border border-slate-700 bg-slate-950 items-center p-2 rounded">
+                <span className="px-2 border-r-2 border-slate-700 text-[18px]">
+                  Contact
+                </span>
                 <input
                   type="number"
                   value={contact ? contact : "Not Updated"}
-                  className="bg-white px-4 text-[16px] input-bordered w-full"
+                  className="bg-slate-950 px-4 text-[16px] input-bordered w-full"
                   disabled
                 />
               </label>
@@ -126,24 +129,28 @@ const MyProfile = () => {
           <div className="lg:flex md:flex justify-evenly gap-3">
             {/* education field */}
             <div className="form-control w-full my-3">
-              <label className="flex w-full border items-center py-2 rounded">
-                <span className="px-2 border-r-2 text-[18px]">Education</span>
+              <label className="flex w-full border border-slate-700 bg-slate-950 items-center p-2 rounded">
+                <span className="px-2 border-r-2 border-slate-700 text-[18px]">
+                  Education
+                </span>
                 <input
                   type="text"
                   value={education ? education : "Not Updated"}
-                  className="bg-white px-4 text-[16px] input-bordered w-full"
+                  className="bg-slate-950 px-4 text-[16px] input-bordered w-full"
                   disabled
                 />
               </label>
             </div>
             {/* location field */}
             <div className="form-control w-full my-3">
-              <label className="flex w-full border items-center py-2 rounded">
-                <span className="px-2 border-r-2 text-[18px]">Address</span>
+              <label className="flex w-full border border-slate-700 bg-slate-950 items-center p-2 rounded">
+                <span className="px-2 border-r-2 border-slate-700 text-[18px]">
+                  Address
+                </span>
                 <input
                   type="text"
                   value={address ? address : "Not Updated"}
-                  className="bg-white px-4 text-[16px] input-bordered w-full"
+                  className="bg-slate-950 px-4 text-[16px] input-bordered w-full"
                   disabled
                 />
               </label>
@@ -153,12 +160,14 @@ const MyProfile = () => {
           <div className="lg:flex md:flex justify-evenly gap-3">
             {/* Portfolio field */}
             <div className="form-control w-full my-3">
-              <label className="flex w-full border items-center py-2 rounded">
-                <span className="px-2 border-r-2 text-[18px]">Portfolio</span>
+              <label className="flex w-full border border-slate-700 bg-slate-950 items-center p-2 rounded">
+                <span className="px-2 border-r-2 border-slate-700 text-[18px]">
+                  Portfolio
+                </span>
                 <input
                   type="text"
                   value={portfolio ? portfolio : "Not Updated"}
-                  className="bg-white px-4 text-[16px] input-bordered w-full"
+                  className="bg-slate-950 px-4 text-[16px] input-bordered w-full"
                   disabled
                 />
               </label>
@@ -166,12 +175,14 @@ const MyProfile = () => {
 
             {/* linkedIn field */}
             <div className="form-control w-full my-3">
-              <label className="flex w-full border items-center py-2 rounded">
-                <span className="px-2 border-r-2 text-[18px]">LinkedIn</span>
+              <label className="flex w-full border border-slate-700 bg-slate-950 items-center p-2 rounded">
+                <span className="px-2 border-r-2 border-slate-700 text-[18px]">
+                  LinkedIn
+                </span>
                 <input
                   type="text"
                   value={linkedIn ? linkedIn : "Not Updated"}
-                  className="bg-white px-4 text-[16px] input-bordered w-full"
+                  className="bg-slate-950 px-4 text-[16px] input-bordered w-full"
                   disabled
                 />
               </label>
@@ -202,7 +213,7 @@ const MyProfile = () => {
                   name="contact"
                   required
                   placeholder="Provide your Contact Number"
-                  className="bg-white input text-[16px] border border-black w-full "
+                  className="bg-slate-950 input text-[16px] border border-slate-700 w-full "
                   defaultValue={contact}
                 />
               </div>
@@ -216,7 +227,7 @@ const MyProfile = () => {
                   placeholder="Educational Qualification"
                   name="education"
                   required
-                  className="bg-white input text-[16px] border border-black w-full"
+                  className="bg-slate-950 border-slate-700 input text-[16px] border w-full"
                   defaultValue={education}
                 />
               </div>
@@ -230,7 +241,7 @@ const MyProfile = () => {
                   name="address"
                   placeholder="Your Address"
                   required
-                  className="bg-white input text-[16px] border border-black w-full"
+                  className="bg-slate-950 border-slate-700 input text-[16px] border w-full"
                   defaultValue={address}
                 />
               </div>
@@ -248,7 +259,7 @@ const MyProfile = () => {
                     name="portfolio"
                     placeholder="Portfolio Website Link"
                     required
-                    className="bg-white input text-[16px] border border-black w-full"
+                    className="bg-slate-950 border-slate-700 input text-[16px] border w-full"
                     defaultValue={portfolio || ""}
                   />
                 </div>
@@ -262,7 +273,7 @@ const MyProfile = () => {
                     name="linkedIn"
                     placeholder="LinkedIn Account Link"
                     required
-                    className="bg-white input text-[16px] border border-black w-full"
+                    className="bg-slate-950 border-slate-700 input text-[16px] border w-full"
                     defaultValue={linkedIn}
                   />
                 </div>
@@ -270,7 +281,7 @@ const MyProfile = () => {
 
               <input
                 type="submit"
-                className="btn bg-blue-600 text-white border-blue-900 w-full lg:w-[200px] hover:text-orange-500 lg:mt-0 mt-2"
+                className="btn bg-blue-600 text-white border-blue-900 w-full lg:w-[200px] hover:text-orange-500 hover:border-slate-700 lg:mt-0 mt-2"
                 value="Update"
               />
             </div>

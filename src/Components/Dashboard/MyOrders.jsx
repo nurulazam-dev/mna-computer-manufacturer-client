@@ -39,7 +39,7 @@ const MyOrders = () => {
         return res.json();
       }),
   );
-  // console.log(orders);
+  console.log("orders: ", orders?.data[0]);
 
   if (isLoading) {
     return <Loading />;

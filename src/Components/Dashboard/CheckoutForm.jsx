@@ -12,7 +12,7 @@ const CheckoutForm = ({ payForProduct }) => {
   const [transactionId, setTransactionId] = useState("");
   const [processing, setProcessing] = useState(false);
 
-  const { _id, shouldPay, customerName, customer } = payForProduct || "";
+  const { _id, shouldPay, customerName, customer } = payForProduct || {};
 
   useEffect(() => {
     fetch(`${BASE_URL}/create-payment-intent`, {
@@ -49,6 +49,8 @@ const CheckoutForm = ({ payForProduct }) => {
     });
 
     setCardError(error?.message || "");
+    if (error) return;
+
     setSuccess("");
     setProcessing(true);
 

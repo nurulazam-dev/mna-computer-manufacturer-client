@@ -7,9 +7,7 @@ import CheckoutForm from "./CheckoutForm";
 import PurchaseDetail from "./PurchaseDetail";
 import { BASE_URL } from "../../config";
 
-const stripePromise = loadStripe(
-  "pk_test_51L0gmsA8JMkzEy5gARbixx2IqJphAPSG7j1WtedZf4nJeX6LDmsJiR8o39InC5xCl5BKw0D31X3EWzXqrHjGmn5X005rJGKBT9",
-);
+const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PK);
 
 const Payment = () => {
   const { payForId } = useParams();

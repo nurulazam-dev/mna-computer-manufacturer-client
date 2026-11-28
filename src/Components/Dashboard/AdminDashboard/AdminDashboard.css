@@ -1,0 +1,103 @@
+/* Dashboard Calendar */
+
+.dashboard-calendar .rdp-root,
+.dashboard-calendar .rdp {
+  --rdp-accent-color: #2563eb;
+  --rdp-accent-background-color: #000e1f;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.dashboard-calendar .rdp-months {
+  justify-content: center;
+  width: 100%;
+}
+
+.dashboard-calendar .rdp-month,
+.dashboard-calendar .rdp-month_grid {
+  width: 100%;
+}
+
+.dashboard-calendar .rdp-month_caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-bottom: 12px;
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dashboard-calendar .rdp-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dashboard-calendar .rdp-button_previous,
+.dashboard-calendar .rdp-button_next {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #404e61;
+}
+
+.dashboard-calendar .rdp-button_previous:hover,
+.dashboard-calendar .rdp-button_next:hover {
+  background-color: #010a14;
+}
+
+.dashboard-calendar .rdp-weekday {
+  height: 38px;
+  color: #0c1c33;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-calendar .rdp-day {
+  height: 42px;
+  width: 42px;
+  color: #09172a;
+  font-size: 13px;
+}
+
+.dashboard-calendar .rdp-day_button {
+  height: 36px;
+  width: 36px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.dashboard-calendar .rdp-day_button:hover {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.dashboard-calendar .rdp-selected .rdp-day_button {
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.dashboard-calendar .rdp-today:not(.rdp-selected) .rdp-day_button {
+  border: 1px solid #046cf3;
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.dashboard-calendar .rdp-outside {
+  color: #e0cbe1;
+}
+
+@media (max-width: 420px) {
+  .dashboard-calendar .rdp-day {
+    height: 38px;
+    width: 38px;
+  }
+
+  .dashboard-calendar .rdp-day_button {
+    height: 34px;
+    width: 34px;
+  }
+}
