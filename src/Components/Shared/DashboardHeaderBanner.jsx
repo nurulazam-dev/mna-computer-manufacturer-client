@@ -34,7 +34,7 @@ const DashboardHeaderBanner = () => {
   });
 
   return (
-    <section className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-blue-950 to-blue-800 px-5 py-7 text-white border border-slate-700 shadow-lg sm:px-8 sm:py-9">
+    <section className="relative mb-6 overflow-hidden rounded-lg bg-gradient-to-r from-slate-900 via-blue-950 to-blue-800 px-5 py-7 text-white border border-slate-700 shadow-lg sm:px-8 sm:py-9">
       <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full border-[35px] border-white/5" />
 
       <div className="pointer-events-none absolute -bottom-28 right-40 h-64 w-64 rounded-full border-[35px] border-white/5" />
@@ -65,7 +65,7 @@ const DashboardHeaderBanner = () => {
         </div>
 
         {/* User Profile */}
-        <div className="flex shrink-0 items-center gap-4 rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm sm:min-w-64">
+        <div className="flex shrink-0 items-center gap-4 rounded-lg border border-white/15 bg-white/10 p-4 backdrop-blur-sm sm:min-w-64">
           {photoURL ? (
             <img
               src={photoURL}

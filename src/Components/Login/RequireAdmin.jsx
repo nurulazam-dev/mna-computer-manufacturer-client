@@ -18,6 +18,10 @@ const RequireAdmin = ({ children }) => {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
+  if (admin) {
+    return <Navigate to="/admin/dashboard" replace />;
+  }
+
   if (!admin) {
     return <Navigate to="/dashboard" replace />;
   }
