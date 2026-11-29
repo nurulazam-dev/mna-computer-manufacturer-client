@@ -3,6 +3,7 @@ import {
   faCartShopping,
   faChartLine,
   faComment,
+  faHome,
   faPeopleRoof,
   faSquarePlus,
   faTableList,
@@ -16,15 +17,16 @@ import { NavLink } from "react-router-dom";
 import auth from "../../Firebase/firebase.init";
 import useAdmin from "../../hooks/useAdmin";
 import brandLogo from "../../assets/mna-computer-manufacturer-logo.webp";
+import DashboardSidebarSkeleton from "./DashboardSidebarSkeleton";
 
 const DashboardSidebar = ({ isOpen, onClose }) => {
   const [user] = useAuthState(auth);
-  const [admin] = useAdmin(user);
+  const [admin, adminLoading] = useAdmin(user);
 
   const commonLinks = [
     {
       name: "My Profile",
-      path: "/dashboard",
+      path: admin ? "/admin/dashboard/profile" : "/dashboard/profile",
       icon: faUser,
       end: true,
     },
@@ -33,45 +35,64 @@ const DashboardSidebar = ({ isOpen, onClose }) => {
   const adminLinks = [
     {
       name: "Dashboard",
-      path: "/dashboard/analysisDashboard",
+      path: "/admin/dashboard",
       icon: faChartLine,
     },
+    // {
+    //   name: "My Profile",
+    //   path: "/admin/dashboard/profile",
+    //   icon: faUser,
+    // },
     {
       name: "Manage Orders",
-      path: "/dashboard/manageOrders",
+      path: "/admin/dashboard/manage-orders",
       icon: faCartShopping,
     },
     {
       name: "Add Product",
-      path: "/dashboard/addProduct",
+      path: "/admin/dashboard/add-product",
       icon: faSquarePlus,
     },
     {
       name: "Manage Products",
-      path: "/dashboard/manageProducts",
+      path: "/admin/dashboard/manage-products",
       icon: faTableList,
     },
     {
-      name: "Make Admin",
-      path: "/dashboard/makeAdminPanel",
+      name: "Manage Users",
+      path: "/admin/dashboard/manage-users",
       icon: faPeopleRoof,
     },
   ];
 
   const userLinks = [
     {
+      name: "Dashboard",
+      path: "/dashboard",
+      icon: faChartLine,
+      // end: true,
+    },
+    // {
+    //   name: "My Profile",
+    //   path: "/dashboard/profile",
+    //   icon: faUser,
+    //   end: true,
+    // },
+    {
       name: "My Orders",
-      path: "/dashboard/myOrders",
+      path: "/dashboard/my-orders",
       icon: faCartPlus,
     },
     {
       name: "Add A Review",
-      path: "/dashboard/addReview",
+      path: "/dashboard/add-review",
       icon: faComment,
     },
   ];
 
   const menuLinks = [...commonLinks, ...(admin ? adminLinks : userLinks)];
+
+  if (adminLoading || !user) <DashboardSidebarSkeleton />;
 
   return (
     <>
@@ -89,7 +110,7 @@ const DashboardSidebar = ({ isOpen, onClose }) => {
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-slate-800 px-5 md:justify-center md:px-2 lg:justify-between lg:px-5">
+        <div className="flex h-[72px] shrink-0 items-center justify-center border-b border-slate-800 px-5 md:px-2 lg:px-5">
           <NavLink
             to="/"
             onClick={onClose}
@@ -117,12 +138,25 @@ const DashboardSidebar = ({ isOpen, onClose }) => {
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-5">
-          <p className="mb-4 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 md:hidden lg:block">
-            Main Menu
-          </p>
+        <nav className="flex-1 overflow-y-auto px-3 py-2">
+          {/* <p className="pb-4 border-b border-slate-700 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 md:hidden lg:block text-center">
+            {admin ? "Admin Menu" : "User Menu"}
+          </p> */}
 
-          <ul className="space-y-2">
+          <ul className="space-y-1.5">
+            <NavLink
+              to="/"
+              onClick={onClose}
+              className="group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 md:justify-center lg:justify-start text-slate-400 hover:bg-slate-800 hover:text-white"
+            >
+              <>
+                <FontAwesomeIcon
+                  icon={faHome}
+                  className="w-5 shrink-0 text-base transition-colors text-slate-500 group-hover:text-sky-400"
+                />
+                <span className="md:hidden lg:inline">Home</span>
+              </>
+            </NavLink>
             {menuLinks.map((item) => (
               <li key={item.path}>
                 <NavLink
@@ -131,7 +165,7 @@ const DashboardSidebar = ({ isOpen, onClose }) => {
                   onClick={onClose}
                   title={item.name}
                   className={({ isActive }) =>
-                    `group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 md:justify-center lg:justify-start ${
+                    `group flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-all duration-200 md:justify-center lg:justify-start ${
                       isActive
                         ? "bg-sky-500/15 text-sky-400 shadow-sm shadow-sky-500/5"
                         : "text-slate-400 hover:bg-slate-800 hover:text-white"
@@ -158,11 +192,13 @@ const DashboardSidebar = ({ isOpen, onClose }) => {
           </ul>
         </nav>
 
-        <div className="shrink-0 border-t border-slate-800 p-4 text-center md:hidden lg:block">
+        <div className="shrink-0 border-t border-slate-800 p-3 text-center md:hidden lg:block">
           <p className="text-xs font-semibold text-slate-400">
             MNA COMPUTER MANUFACTURER
           </p>
-          <p className="mt-1 text-[10px] text-slate-600">Dashboard Panel</p>
+          <p className="mt-0.5 text-[12px] text-slate-600">
+            {admin ? "Administrator Panel" : "Customer Panel"}
+          </p>
         </div>
       </aside>
     </>

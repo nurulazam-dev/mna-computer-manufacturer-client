@@ -1,6 +1,10 @@
 import { Route, Routes } from "react-router-dom";
+
+// Authentication
 import RequireAdmin from "../Components/Login/RequireAdmin";
 import RequireAuth from "../Components/Login/RequireAuth";
+
+// Dashboard Components
 import AddAProduct from "../Components/Dashboard/AddAProduct";
 import AddAReview from "../Components/Dashboard/AddAReview";
 import MakeAdminPanel from "../Components/Dashboard/MakeAdmin/MakeAdminPanel";
@@ -9,20 +13,29 @@ import ManageProducts from "../Components/Dashboard/ManageProducts/ManageProduct
 import MyOrders from "../Components/Dashboard/MyOrders";
 import MyProfile from "../Components/Dashboard/MyProfile";
 import Payment from "../Components/Dashboard/Payment";
+import AdminDashboard from "../Components/Dashboard/AdminDashboard/AdminDashboard";
+import UserDashboard from "../Components/Dashboard/UserDashboard/UserDashboard";
+
+// Home Components
 import ProductDetails from "../Components/Home/ProductDetails";
+
+// Pages
 import AllProduct from "../Pages/AllProduct";
 import Blogs from "../Pages/Blogs";
 import Home from "../Pages/Home";
 import Login from "../Pages/Login";
 import NotFound from "../Pages/NotFound";
 import Register from "../Pages/Register";
+
+// Layouts
 import AuthLayout from "../layouts/AuthLayout";
 import DashboardLayout from "../layouts/DashboardLayout";
-import AdminDashboard from "../Components/Dashboard/AdminDashboard/AdminDashboard";
 
 const AppRoutes = () => {
   return (
     <Routes>
+      {/* ==================== Public Routes ==================== */}
+
       <Route
         path="/"
         element={
@@ -31,6 +44,7 @@ const AppRoutes = () => {
           </AuthLayout>
         }
       />
+
       <Route
         path="/home"
         element={
@@ -61,6 +75,8 @@ const AppRoutes = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
+      {/* ==================== Product Routes ==================== */}
+
       <Route
         path="/product/purchase/:purchaseId"
         element={
@@ -70,6 +86,8 @@ const AppRoutes = () => {
         }
       />
 
+      {/* ==================== User Dashboard ==================== */}
+
       <Route
         path="/dashboard"
         element={
@@ -78,57 +96,43 @@ const AppRoutes = () => {
           </RequireAuth>
         }
       >
-        <Route index element={<MyProfile />} />
+        <Route index element={<UserDashboard />} />
+
+        <Route path="profile" element={<MyProfile />} />
+
+        <Route path="myOrders" element={<MyOrders />} />
 
         <Route path="addReview" element={<AddAReview />} />
-        <Route path="myOrders" element={<MyOrders />} />
+
         <Route path="payment/:payForId" element={<Payment />} />
-
-        <Route
-          path="analysisDashboard"
-          element={
-            <RequireAdmin>
-              <AdminDashboard />
-            </RequireAdmin>
-          }
-        />
-
-        <Route
-          path="makeAdminPanel"
-          element={
-            <RequireAdmin>
-              <MakeAdminPanel />
-            </RequireAdmin>
-          }
-        />
-
-        <Route
-          path="addProduct"
-          element={
-            <RequireAdmin>
-              <AddAProduct />
-            </RequireAdmin>
-          }
-        />
-
-        <Route
-          path="manageProducts"
-          element={
-            <RequireAdmin>
-              <ManageProducts />
-            </RequireAdmin>
-          }
-        />
-
-        <Route
-          path="manageOrders"
-          element={
-            <RequireAdmin>
-              <ManageAllOrders />
-            </RequireAdmin>
-          }
-        />
       </Route>
+
+      {/* ==================== Admin Dashboard ==================== */}
+
+      <Route
+        path="/admin/dashboard"
+        element={
+          <RequireAuth>
+            <RequireAdmin>
+              <DashboardLayout />
+            </RequireAdmin>
+          </RequireAuth>
+        }
+      >
+        <Route index element={<AdminDashboard />} />
+
+        <Route path="profile" element={<MyProfile />} />
+
+        <Route path="manage-users" element={<MakeAdminPanel />} />
+
+        <Route path="add-product" element={<AddAProduct />} />
+
+        <Route path="manage-products" element={<ManageProducts />} />
+
+        <Route path="manage-orders" element={<ManageAllOrders />} />
+      </Route>
+
+      {/* ==================== Not Found ==================== */}
 
       <Route path="*" element={<NotFound />} />
     </Routes>
