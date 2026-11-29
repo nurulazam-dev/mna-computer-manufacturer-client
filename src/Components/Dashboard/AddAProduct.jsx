@@ -16,7 +16,7 @@ const AddAProduct = () => {
     fetch(`${BASE_URL}/products`).then((res) => res.json());
   });
 
-  const imgStorageKey = process.env.REACT_APP_IMGSTORE_API;
+  const imgStorageKey = process.env.REACT_APP_IMG_STORE_API;
 
   const onSubmit = async (data) => {
     const image = data?.img[0];
