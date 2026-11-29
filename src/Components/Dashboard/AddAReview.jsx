@@ -1,4 +1,3 @@
-import React from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { useForm } from "react-hook-form";
 import { useQuery } from "react-query";
@@ -27,7 +26,7 @@ const AddAReview = () => {
     fetch(`${BASE_URL}/reviews`).then((res) => res.json());
   });
 
-  const imgStorageKey = "b81832e42347a65fbc19c2064f308dd5";
+  const imgStorageKey = process.env.REACT_APP_IMG_STORE_API;
 
   const onSubmit = async (data, user) => {
     const image = data?.image[0];
